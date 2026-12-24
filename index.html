@@ -59,9 +59,20 @@ nav{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:
   <div class="track">A FILM ALBUM</div>
   <div class="cover"><img src="assets/the-masks.jpg" alt="Parables cover art"></div>
   <h1>Parables</h1><p class="byline">Christopher Bryan Journey</p>
-  <button class="bigbtn" data-go="2">Begin &#8594;</button>
-  <button class="ghostbtn" data-go="1">A note from the artist</button>
+  <button class="bigbtn" data-go="1">Begin &#8594;</button>
+  <button class="ghostbtn" data-go="2">Read the artist note</button>
   <p class="hint">Swipe, tap the arrows, or use your keyboard to turn the page.</p>
+</article>
+<article class="page" data-slug="a-note-from-the-artist" data-title="A note from the artist — film">
+  <div class="track">ARTIST NOTE</div>
+  <div class="cover"><img src="assets/rococo-cowboy-badge.jpg" alt="Rococo Cowboy badge">
+    <button class="play" aria-label="Play A note from the artist">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/rococo-cowboy-badge.jpg" src="films/a-note-from-the-artist.mp4" playsinline></video>
+  </div>
+  <h2>A Note from the Artist</h2><p class="status">film &middot; 1:21</p>
+  <p class="caption">&ldquo;This body of work exists because words alone had failed me.&rdquo;</p>
+  <button class="bigbtn" data-go="3">First parable &#8594;</button>
+  <button class="ghostbtn" data-go="2">Read the liner notes</button>
 </article>
 <article class="page" data-slug="artist-note" data-title="A note from the artist">
   <div class="track">LINER NOTES</div>
@@ -73,7 +84,7 @@ nav{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:
   <p>They are designed to reveal a truth about oneself, without regard to how painful that truth may be. I do not soften them, because the softening is where the truth used to get lost.</p>
   <p>Where words alone failed me, it is my hope that a person can move beyond their own boundaries and use the insights found here the way iron is used. To sharpen iron. One to another.</p>
   <p class="sig">— Christopher Bryan Journey</p></div>
-  <button class="bigbtn" data-go="2">First parable &#8594;</button>
+  <button class="bigbtn" data-go="3">First parable &#8594;</button>
 </article>
 <article class="page" data-slug="the-innkeeper-and-the-wolf" data-title="The Innkeeper and the Wolf">
   <div class="track">01 / 12</div>
@@ -199,14 +210,15 @@ nav{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:
 </nav>
 <div id="drawer"><div class="sheet"><h3>Tracklist</h3><ol>
 <li><button data-go="0"><span>◆</span>Cover</button></li>
-<li><button data-go="1"><span>◆</span>A note from the artist</button></li>
-<li><button data-go="2"><span>01</span>The Innkeeper and the Wolf</button></li><li><button data-go="3"><span>02</span>The Dog That Bites Every Guest</button></li><li><button data-go="4"><span>03</span>The Cracked Bell</button></li><li><button data-go="5"><span>04</span>Eli and His Sons</button></li><li><button data-go="6"><span>05</span>Cut the Rope</button></li><li><button data-go="7"><span>06</span>Walking Out</button></li><li><button data-go="8"><span>07</span>The Company We Keep</button></li><li><button data-go="9"><span>08</span>Childish Things</button></li><li><button data-go="10"><span>09</span>The Masks</button></li><li><button data-go="11"><span>10</span>The Benefactress</button></li><li><button data-go="12"><span>11</span>Without Love</button></li><li><button data-go="13"><span>12</span>The Sin-Eater</button></li>
+<li><button data-go="1"><span>◆</span>A note from the artist — film</button></li>
+<li><button data-go="2"><span>◆</span>Liner notes</button></li>
+<li><button data-go="3"><span>01</span>The Innkeeper and the Wolf</button></li><li><button data-go="4"><span>02</span>The Dog That Bites Every Guest</button></li><li><button data-go="5"><span>03</span>The Cracked Bell</button></li><li><button data-go="6"><span>04</span>Eli and His Sons</button></li><li><button data-go="7"><span>05</span>Cut the Rope</button></li><li><button data-go="8"><span>06</span>Walking Out</button></li><li><button data-go="9"><span>07</span>The Company We Keep</button></li><li><button data-go="10"><span>08</span>Childish Things</button></li><li><button data-go="11"><span>09</span>The Masks</button></li><li><button data-go="12"><span>10</span>The Benefactress</button></li><li><button data-go="13"><span>11</span>Without Love</button></li><li><button data-go="14"><span>12</span>The Sin-Eater</button></li>
 </ol></div></div>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 let cur=0,busy=false;
 const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function label(i){return i===0?'COVER':i===1?'LINER NOTES':i===pages.length-1?'END':String(i-1).padStart(2,'0')+' / 12'}
+function label(i){return i===0?'COVER':i===1?'ARTIST NOTE':i===2?'LINER NOTES':i===pages.length-1?'END':String(i-2).padStart(2,'0')+' / 12'}
 function show(i,flip=true){
   i=Math.max(0,Math.min(pages.length-1,i));
   if(busy||i===cur&&pages[cur].classList.contains('active'))return;
