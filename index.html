@@ -1,136 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parables — Christopher Bryan Journey</title>
 <meta name="description" content="Parable films by Christopher Bryan Journey. Shadow-puppet storybook animation, designed to reveal a truth about oneself. Iron sharpening iron.">
 <style>
-  :root{--parchment:#e8d5ae;--parchment2:#dcc493;--ink:#1a1208;--ink-soft:#3a2a16;--accent:#7a4a12}
-  *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(ellipse at 50% 0%,#f0e0ba 0%,var(--parchment) 45%,var(--parchment2) 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
-  main{max-width:880px;margin:0 auto;padding:4rem 1.5rem 5rem}
-  header{text-align:center;margin-bottom:3.5rem}
-  h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:.14em;text-transform:uppercase;font-weight:400;margin:0 0 .4rem}
-  .byline{font-style:italic;color:var(--ink-soft);font-size:1.1rem}
-  .rule{width:180px;height:1px;background:var(--accent);margin:2rem auto;position:relative}
-  .rule::after{content:"◆";position:absolute;top:-.72em;left:50%;transform:translateX(-50%);background:transparent;color:var(--accent);font-size:.8rem;padding:0 .4rem}
-  .statement{max-width:680px;margin:0 auto 4.5rem;font-size:1.12rem}
-  .statement h2{font-size:1rem;letter-spacing:.22em;text-transform:uppercase;text-align:center;font-weight:400;color:var(--ink-soft)}
-  .statement .sig{text-align:right;font-style:italic;margin-top:1.5rem}
-  section.piece{margin:0 auto 5rem;max-width:820px}
-  section.piece h2{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:400;letter-spacing:.06em;text-align:center;margin:0 0 .3rem}
-  .status{text-align:center;font-style:italic;color:var(--accent);font-size:.95rem;margin:0 0 1.2rem;letter-spacing:.04em}
-  video{width:100%;display:block;border:1px solid #2a1c0c;box-shadow:0 18px 50px rgba(26,18,8,.45);background:#000;aspect-ratio:16/9}
-  figcaption,.caption{text-align:center;font-style:italic;font-size:1.12rem;color:var(--ink-soft);max-width:640px;margin:1.3rem auto 0}
-  footer{text-align:center;color:var(--ink-soft);font-style:italic;margin-top:2rem}
-  @media(max-width:600px){main{padding:2.5rem 1rem 3.5rem}.statement{font-size:1.02rem}}
-</style>
-</head>
-<body>
-<main>
-<header>
-  <h1>Parables</h1>
-  <p class="byline">Christopher Bryan Journey</p>
-  <div class="rule"></div>
-</header>
-
-<div class="statement">
-  <h2>A note from the artist</h2>
+:root{--parchment:#e8d5ae;--parchment2:#d9bd83;--ink:#1a1208;--soft:#4a3517;--accent:#7a4a12;--gold:#b8860b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,#f2e2bc 0%,var(--parchment) 45%,var(--parchment2) 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+#book{position:relative;height:100dvh;max-width:620px;margin:0 auto;padding:18px 20px 84px;perspective:1600px}
+.page{position:absolute;inset:18px 20px 84px;display:flex;flex-direction:column;align-items:center;overflow-y:auto;scrollbar-width:none;padding:6px 2px 18px;opacity:0;pointer-events:none;transform-origin:left center;backface-visibility:hidden}
+.page::-webkit-scrollbar{display:none}
+.page.active{opacity:1;pointer-events:auto;position:relative;inset:auto;height:100%}
+.page.flip-out{animation:flipOut .45s ease-in forwards;position:absolute;opacity:1;z-index:3}
+.page.flip-in{animation:flipIn .45s ease-out forwards;position:relative;inset:auto;height:100%;opacity:1;pointer-events:auto}
+@keyframes flipOut{to{transform:rotateY(-88deg);opacity:.15}}
+@keyframes flipIn{from{transform:rotateY(70deg);opacity:.2}to{transform:rotateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.page.flip-out,.page.flip-in{animation:none}}
+.track{letter-spacing:.35em;font-size:.78rem;color:var(--accent);margin:2px 0 12px}
+.cover{position:relative;width:min(100%,52dvh,520px);aspect-ratio:1;border:1px solid #2a1c0c;box-shadow:0 24px 55px rgba(26,18,8,.5),inset 0 0 0 6px rgba(232,213,174,.25);overflow:hidden;background:#000;flex:none}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover video{display:none;width:100%;height:100%;object-fit:contain;background:#000}
+.cover.playing{aspect-ratio:16/9;width:min(100%,560px)}
+.cover.playing img,.cover.playing .play{display:none}
+.cover.playing video{display:block}
+.play{position:absolute;inset:auto 14px 14px auto;display:flex;align-items:center;gap:9px;background:rgba(26,18,8,.82);color:#f2e2bc;border:1px solid rgba(242,226,188,.55);border-radius:999px;padding:11px 17px;font-family:inherit;font-size:1rem;cursor:pointer}
+h1{font-size:clamp(2.6rem,11vw,4.4rem);letter-spacing:.16em;text-transform:uppercase;font-weight:400;text-align:center;margin-top:18px}
+.byline{font-style:italic;color:var(--soft);font-size:1.15rem;text-align:center}
+h2{font-size:clamp(1.55rem,6vw,2.2rem);font-weight:400;letter-spacing:.04em;text-align:center;margin:20px 0 2px}
+.status{font-style:italic;color:var(--accent);font-size:.92rem;text-align:center}
+.caption{font-style:italic;font-size:1.13rem;line-height:1.55;color:var(--soft);text-align:center;max-width:500px;margin-top:14px}
+.rule{width:170px;height:1px;background:var(--accent);margin:16px auto;position:relative;flex:none}
+.rule::after{content:"◆";position:absolute;top:-.72em;left:50%;transform:translateX(-50%);color:var(--accent);font-size:.8rem}
+.statement{max-width:540px;font-size:1.08rem;line-height:1.65}
+.statement p{margin-bottom:1em}.statement .sig{text-align:right;font-style:italic}
+.bigbtn{margin-top:22px;background:var(--ink);color:#f2e2bc;border:1px solid var(--ink);border-radius:999px;padding:13px 30px;font-family:inherit;font-size:1.05rem;letter-spacing:.08em;cursor:pointer}
+.ghostbtn{margin-top:12px;background:none;border:none;color:var(--accent);font-family:inherit;font-style:italic;font-size:1rem;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+nav{position:fixed;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;justify-content:space-between;max-width:620px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(217,189,131,.92) 35%)}
+.navbtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--accent);background:rgba(242,226,188,.9);color:var(--ink);font-size:1.35rem;cursor:pointer}
+.navbtn:disabled{opacity:.28}
+#counter{letter-spacing:.25em;font-size:.82rem;color:var(--soft);text-align:center}
+#listbtn{background:none;border:none;font-family:inherit;font-style:italic;color:var(--accent);font-size:.95rem;cursor:pointer;display:block;margin:2px auto 0}
+#drawer{position:fixed;inset:0;background:rgba(26,18,8,.55);display:none;z-index:10}
+#drawer.open{display:block}
+#drawer .sheet{position:absolute;left:0;right:0;bottom:0;max-height:78dvh;overflow-y:auto;background:var(--parchment);border-top:2px solid var(--accent);padding:22px 26px 34px;max-width:620px;margin:0 auto}
+#drawer h3{letter-spacing:.25em;text-transform:uppercase;font-weight:400;text-align:center;margin-bottom:14px}
+#drawer li{list-style:none}
+#drawer li button{width:100%;display:flex;gap:16px;align-items:baseline;background:none;border:none;border-bottom:1px solid rgba(122,74,18,.3);padding:11px 2px;font-family:inherit;font-size:1.08rem;color:var(--ink);cursor:pointer;text-align:left}
+#drawer li span{color:var(--accent);font-size:.85rem;letter-spacing:.2em}
+.hint{font-style:italic;color:var(--soft);text-align:center;margin-top:14px;font-size:.95rem}
+</style></head><body>
+<main id="book">
+<article class="page" data-slug="" data-title="Parables">
+  <div class="track">A FILM ALBUM</div>
+  <div class="cover"><img src="assets/the-masks.jpg" alt="Parables cover art"></div>
+  <h1>Parables</h1><p class="byline">Christopher Bryan Journey</p>
+  <button class="bigbtn" data-go="2">Begin &#8594;</button>
+  <button class="ghostbtn" data-go="1">A note from the artist</button>
+  <p class="hint">Swipe, tap the arrows, or use your keyboard to turn the page.</p>
+</article>
+<article class="page" data-slug="artist-note" data-title="A note from the artist">
+  <div class="track">LINER NOTES</div>
+  <h2>A note from the artist</h2><div class="rule"></div>
+  <div class="statement">
   <p>This body of work exists because words alone had failed me.</p>
   <p>I said the true thing plainly. I said it more than once. I laid out the options those words presented, and the options were free, and they carried no burden of illusion. And still the words did not land. A person can hear a truth about themselves and set it down like a stone they were never asked to carry.</p>
   <p>So I turned to another medium. These pieces blend the parable format, the oldest teaching tool we have, with hauntingly beautiful art and animation, because a story slips past the defenses that a plain sentence cannot. You do not argue with a parable. You watch the innkeeper hold the door. You watch the actress take off the last mask. And somewhere in the watching, quietly, you recognize your own hand.</p>
   <p>They are designed to reveal a truth about oneself, without regard to how painful that truth may be. I do not soften them, because the softening is where the truth used to get lost.</p>
   <p>Where words alone failed me, it is my hope that a person can move beyond their own boundaries and use the insights found here the way iron is used. To sharpen iron. One to another.</p>
-  <p class="sig">— Christopher Bryan Journey</p>
-</div>
-
-<section class="piece">
-  <h2>The Innkeeper and the Wolf</h2>
-  <video controls preload="none" poster="assets/innkeeper-and-the-wolf.jpg" src="films/innkeeper-and-the-wolf.mp4"></video>
+  <p class="sig">— Christopher Bryan Journey</p></div>
+  <button class="bigbtn" data-go="2">First parable &#8594;</button>
+</article>
+<article class="page" data-slug="the-innkeeper-and-the-wolf" data-title="The Innkeeper and the Wolf">
+  <div class="track">01 / 12</div>
+  <div class="cover"><img src="assets/innkeeper-and-the-wolf.jpg" alt="The Innkeeper and the Wolf cover art">
+    <button class="play" aria-label="Play The Innkeeper and the Wolf">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/innkeeper-and-the-wolf.jpg" src="films/innkeeper-and-the-wolf.mp4" playsinline></video>
+  </div>
+  <h2>The Innkeeper and the Wolf</h2><p class="status done">true animation</p>
   <p class="caption">“The hand that holds the door… is part of the bite.”</p>
-</section>
-
-<section class="piece">
-  <h2>The Dog That Bites Every Guest</h2>
-  <video controls preload="none" poster="assets/the-dog-that-bites.jpg" src="films/the-dog-that-bites.mp4"></video>
+</article>
+<article class="page" data-slug="the-dog-that-bites-every-guest" data-title="The Dog That Bites Every Guest">
+  <div class="track">02 / 12</div>
+  <div class="cover"><img src="assets/the-dog-that-bites.jpg" alt="The Dog That Bites Every Guest cover art">
+    <button class="play" aria-label="Play The Dog That Bites Every Guest">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/the-dog-that-bites.jpg" src="films/the-dog-that-bites.mp4" playsinline></video>
+  </div>
+  <h2>The Dog That Bites Every Guest</h2><p class="status done">true animation</p>
   <p class="caption">“The owner is the one biting, using teeth he does not have to own.”</p>
-</section>
-
-<section class="piece">
-  <h2>The Cracked Bell</h2>
-  <video controls preload="none" poster="assets/the-cracked-bell.jpg" src="films/the-cracked-bell.mp4"></video>
+</article>
+<article class="page" data-slug="the-cracked-bell" data-title="The Cracked Bell">
+  <div class="track">03 / 12</div>
+  <div class="cover"><img src="assets/the-cracked-bell.jpg" alt="The Cracked Bell cover art">
+    <button class="play" aria-label="Play The Cracked Bell">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/the-cracked-bell.jpg" src="films/the-cracked-bell.mp4" playsinline></video>
+  </div>
+  <h2>The Cracked Bell</h2><p class="status done">true animation</p>
   <p class="caption">“A reputation sold is not a thing broken. It is a thing spent. And spent things do not come back.”</p>
-</section>
-
-<section class="piece">
-  <h2>Eli and His Sons</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/eli-and-his-sons.jpg" src="films/eli-and-his-sons.mp4"></video>
+</article>
+<article class="page" data-slug="eli-and-his-sons" data-title="Eli and His Sons">
+  <div class="track">04 / 12</div>
+  <div class="cover"><img src="assets/eli-and-his-sons.jpg" alt="Eli and His Sons cover art">
+    <button class="play" aria-label="Play Eli and His Sons">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/eli-and-his-sons.jpg" src="films/eli-and-his-sons.mp4" playsinline></video>
+  </div>
+  <h2>Eli and His Sons</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">Knowing, and choosing peace over stopping it, is its own sin — “weighed on the same scale.”</p>
-</section>
-
-<section class="piece">
-  <h2>Cut the Rope</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/cut-the-rope.jpg" src="films/cut-the-rope.mp4"></video>
+</article>
+<article class="page" data-slug="cut-the-rope" data-title="Cut the Rope">
+  <div class="track">05 / 12</div>
+  <div class="cover"><img src="assets/cut-the-rope.jpg" alt="Cut the Rope cover art">
+    <button class="play" aria-label="Play Cut the Rope">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/cut-the-rope.jpg" src="films/cut-the-rope.mp4" playsinline></video>
+  </div>
+  <h2>Cut the Rope</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“A wise man cuts his losses while they are still losses. A fool holds on until the loss is him.”</p>
-</section>
-
-<section class="piece">
-  <h2>Walking Out</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/walking-out.jpg" src="films/walking-out.mp4"></video>
+</article>
+<article class="page" data-slug="walking-out" data-title="Walking Out">
+  <div class="track">06 / 12</div>
+  <div class="cover"><img src="assets/walking-out.jpg" alt="Walking Out cover art">
+    <button class="play" aria-label="Play Walking Out">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/walking-out.jpg" src="films/walking-out.mp4" playsinline></video>
+  </div>
+  <h2>Walking Out</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“A man who walks out whole has not lost his house. He has refused to be its furniture.”</p>
-</section>
-
-<section class="piece">
-  <h2>The Company We Keep</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/the-company-we-keep.jpg" src="films/the-company-we-keep.mp4"></video>
+</article>
+<article class="page" data-slug="the-company-we-keep" data-title="The Company We Keep">
+  <div class="track">07 / 12</div>
+  <div class="cover"><img src="assets/the-company-we-keep.jpg" alt="The Company We Keep cover art">
+    <button class="play" aria-label="Play The Company We Keep">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/the-company-we-keep.jpg" src="films/the-company-we-keep.mp4" playsinline></video>
+  </div>
+  <h2>The Company We Keep</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“A table is a teacher. Sit long enough, and you learn its language. Sit longer, and you speak it without knowing.”</p>
-</section>
-
-<section class="piece">
-  <h2>Childish Things</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/childish-things.jpg" src="films/childish-things.mp4"></video>
+</article>
+<article class="page" data-slug="childish-things" data-title="Childish Things">
+  <div class="track">08 / 12</div>
+  <div class="cover"><img src="assets/childish-things.jpg" alt="Childish Things cover art">
+    <button class="play" aria-label="Play Childish Things">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/childish-things.jpg" src="films/childish-things.mp4" playsinline></video>
+  </div>
+  <h2>Childish Things</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“Putting away childish things is not losing your joy. It is refusing to bleed for a doorway you have outgrown.”</p>
-</section>
-
-<section class="piece">
-  <h2>The Masks</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/the-masks.jpg" src="films/the-masks.mp4"></video>
+</article>
+<article class="page" data-slug="the-masks" data-title="The Masks">
+  <div class="track">09 / 12</div>
+  <div class="cover"><img src="assets/the-masks.jpg" alt="The Masks cover art">
+    <button class="play" aria-label="Play The Masks">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/the-masks.jpg" src="films/the-masks.mp4" playsinline></video>
+  </div>
+  <h2>The Masks</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“A woman who bends her story to fit every room will one day reach for herself, and find only the rooms.”</p>
-</section>
-
-<section class="piece">
-  <h2>The Benefactress</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/the-benefactress.jpg" src="films/the-benefactress.mp4"></video>
+</article>
+<article class="page" data-slug="the-benefactress" data-title="The Benefactress">
+  <div class="track">10 / 12</div>
+  <div class="cover"><img src="assets/the-benefactress.jpg" alt="The Benefactress cover art">
+    <button class="play" aria-label="Play The Benefactress">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/the-benefactress.jpg" src="films/the-benefactress.mp4" playsinline></video>
+  </div>
+  <h2>The Benefactress</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“Charity that must be worshipped is not charity. It is rent, collected in dignity, from people who have nothing else left to pay with.”</p>
-</section>
-
-<section class="piece">
-  <h2>Without Love</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/without-love.jpg" src="films/without-love.mp4"></video>
+</article>
+<article class="page" data-slug="without-love" data-title="Without Love">
+  <div class="track">11 / 12</div>
+  <div class="cover"><img src="assets/without-love.jpg" alt="Without Love cover art">
+    <button class="play" aria-label="Play Without Love">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/without-love.jpg" src="films/without-love.mp4" playsinline></video>
+  </div>
+  <h2>Without Love</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“Chaos is not the enemy. Chaos is the weather. Without love, chaos will control.”</p>
-</section>
-
-<section class="piece">
-  <h2>The Sin-Eater</h2>
-  <p class="status">draft cut — true animation in progress</p>
-  <video controls preload="none" poster="assets/the-sin-eater.jpg" src="films/the-sin-eater.mp4"></video>
+</article>
+<article class="page" data-slug="the-sin-eater" data-title="The Sin-Eater">
+  <div class="track">12 / 12</div>
+  <div class="cover"><img src="assets/the-sin-eater.jpg" alt="The Sin-Eater cover art">
+    <button class="play" aria-label="Play The Sin-Eater">&#9654;<span>Play film</span></button>
+    <video controls preload="none" poster="assets/the-sin-eater.jpg" src="films/the-sin-eater.mp4" playsinline></video>
+  </div>
+  <h2>The Sin-Eater</h2><p class="status">draft cut — true animation in progress</p>
   <p class="caption">“Count the buckets, and you have found the truth of the house.”</p>
-</section>
-
-<footer>
-  <div class="rule"></div>
-  <p>Iron sharpening iron. One to another.</p>
-</footer>
+</article>
+<article class="page" data-slug="end" data-title="Iron sharpening iron">
+  <div class="track">END OF ALBUM</div>
+  <div class="cover"><img src="assets/the-sin-eater.jpg" alt="The Sin-Eater cover art"></div>
+  <h2>Iron sharpening iron.</h2>
+  <p class="caption">One to another.</p>
+  <button class="bigbtn" data-go="0">&#8634; Back to the cover</button>
+  <button class="ghostbtn" id="sharebtn">Share this album</button>
+</article>
 </main>
+<nav>
+  <button class="navbtn" id="prev" aria-label="Previous page">&#8592;</button>
+  <div><div id="counter"></div><button id="listbtn">tracklist</button></div>
+  <button class="navbtn" id="next" aria-label="Next page">&#8594;</button>
+</nav>
+<div id="drawer"><div class="sheet"><h3>Tracklist</h3><ol>
+<li><button data-go="0"><span>◆</span>Cover</button></li>
+<li><button data-go="1"><span>◆</span>A note from the artist</button></li>
+<li><button data-go="2"><span>01</span>The Innkeeper and the Wolf</button></li><li><button data-go="3"><span>02</span>The Dog That Bites Every Guest</button></li><li><button data-go="4"><span>03</span>The Cracked Bell</button></li><li><button data-go="5"><span>04</span>Eli and His Sons</button></li><li><button data-go="6"><span>05</span>Cut the Rope</button></li><li><button data-go="7"><span>06</span>Walking Out</button></li><li><button data-go="8"><span>07</span>The Company We Keep</button></li><li><button data-go="9"><span>08</span>Childish Things</button></li><li><button data-go="10"><span>09</span>The Masks</button></li><li><button data-go="11"><span>10</span>The Benefactress</button></li><li><button data-go="12"><span>11</span>Without Love</button></li><li><button data-go="13"><span>12</span>The Sin-Eater</button></li>
+</ol></div></div>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+let cur=0,busy=false;
+const counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function label(i){return i===0?'COVER':i===1?'LINER NOTES':i===pages.length-1?'END':String(i-1).padStart(2,'0')+' / 12'}
+function show(i,flip=true){
+  i=Math.max(0,Math.min(pages.length-1,i));
+  if(busy||i===cur&&pages[cur].classList.contains('active'))return;
+  const old=pages[cur],neu=pages[i];
+  old.querySelectorAll('video').forEach(v=>v.pause());
+  cur=i;
+  counter.textContent=label(i);prev.disabled=i===0;next.disabled=i===pages.length-1;
+  const slug=neu.dataset.slug;
+  history.replaceState(null,'',slug?'#'+slug:location.pathname);
+  document.title=(slug?neu.dataset.title+' — ':'')+'Parables — Christopher Bryan Journey';
+  if(location.hostname==='cbjourney.github.io'&&window.goatcounter&&goatcounter.count){
+    goatcounter.count({path:'/parable-gallery/'+(slug||'cover'),title:neu.dataset.title});
+  }
+  if(!flip||!old.classList.contains('active')){pages.forEach(p=>p.classList.remove('active','flip-in','flip-out'));neu.classList.add('active');return;}
+  busy=true;old.classList.add('flip-out');
+  setTimeout(()=>{old.classList.remove('active','flip-out');neu.classList.add('flip-in');
+    setTimeout(()=>{neu.classList.remove('flip-in');neu.classList.add('active');busy=false;},460);},440);
+}
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.getElementById('drawer').classList.remove('open');show(+b.dataset.go);});
+document.getElementById('listbtn').onclick=()=>document.getElementById('drawer').classList.add('open');
+document.getElementById('drawer').onclick=e=>{if(e.target.id==='drawer')e.target.classList.remove('open');};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+let tx=null,ty=null;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)show(cur+(dx<0?1:-1));
+},{passive:true});
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
+  const cover=b.closest('.cover');cover.classList.add('playing');
+  const v=cover.querySelector('video');v.play().catch(()=>{});
+});
+const share=document.getElementById('sharebtn');
+if(share)share.onclick=async()=>{const d={title:'Parables — Christopher Bryan Journey',url:location.href};
+  if(navigator.share)try{await navigator.share(d);}catch(e){}
+  else{await navigator.clipboard.writeText(location.href);share.textContent='Link copied';}};
+const start=pages.findIndex(p=>p.dataset.slug===location.hash.slice(1));
+show(start>0?start:0,false);
+</script>
 <script data-goatcounter="https://cbjourney.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
+</body></html>
